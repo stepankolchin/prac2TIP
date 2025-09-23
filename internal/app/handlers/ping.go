@@ -6,7 +6,7 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/<user>/myapp/utils"
+	"myapp/utils"
 )
 
 type pingResp struct {
