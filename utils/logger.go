@@ -5,8 +5,8 @@ import (
 	"net/http"
 	"time"
 
-	"encoding/hex"
 	"crypto/rand"
+	"encoding/hex"
 )
 
 func LogRequest(r *http.Request) {
@@ -31,4 +31,3 @@ func NewID16() string {
 	_, _ = rand.Read(b)
 	return hex.EncodeToString(b)
 }
- 

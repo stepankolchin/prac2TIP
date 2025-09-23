@@ -6,6 +6,7 @@ import (
 	"net/http"
 	"time"
 
+	"myapp/internal/app/handlers"
 	"myapp/utils"
 )
 
@@ -25,14 +26,7 @@ func Run() {
 	})
 
 	// Пример JSON-ручки: /ping
-	mux.HandleFunc("/ping", func(w http.ResponseWriter, r *http.Request) {
-		utils.LogRequest(r)
-		w.Header().Set("Content-Type", "application/json; charset=utf-8")
-		_ = json.NewEncoder(w).Encode(pingResp{
-			Status: "ok",
-			Time:   time.Now().UTC().Format(time.RFC3339),
-		})
-	})
+	mux.HandleFunc("/ping", handlers.Ping)
 
 	mux.HandleFunc("/fail", func(w http.ResponseWriter, r *http.Request) {
 		utils.LogRequest(r)
@@ -57,4 +51,3 @@ func withRequestID(next http.Handler) http.Handler {
 		next.ServeHTTP(w, r)
 	})
 }
-
